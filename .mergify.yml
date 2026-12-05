@@ -1,0 +1,12 @@
+queue_rules:
+  - name: default
+    conditions:
+      - base=main
+pull_request_rules:
+  - name: queue-on-label
+    conditions:
+      - base=main
+      - label=queue-me
+    actions:
+      queue:
+        name: default
